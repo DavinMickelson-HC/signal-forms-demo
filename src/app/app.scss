@@ -1,0 +1,123 @@
+// Styles for the root App component.
+//
+// These rules used to live in a <style> block inside `app.html`. Moving them
+// here gives us proper SCSS support (nesting, variables if we add them later)
+// and keeps the template focused on markup.
+//
+// The component uses Angular's default ViewEncapsulation, so `:host` targets
+// the <app-root> element and all selectors below are scoped to this component.
+
+:host {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: block;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+// Wider main container so the chosen form has room to breathe.
+// Each form occupies the full width (minus padding) of this container.
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 2rem 0;
+  color: #333;
+}
+
+// Tab-style buttons that pick which form to display.
+// Auto-fit grid keeps them responsive on narrow screens.
+.form-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.form-tab {
+  display: block;
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.15rem;
+    color: #333;
+  }
+
+  p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  // Color accents per form, with a stronger highlight when active.
+  &.template {
+    border-left: 4px solid #007bff;
+
+    &.active {
+      border-color: #007bff;
+      background: #eaf3ff;
+    }
+  }
+
+  &.reactive {
+    border-left: 4px solid #28a745;
+
+    &.active {
+      border-color: #28a745;
+      background: #eaf7ec;
+    }
+  }
+
+  &.signal {
+    border-left: 4px solid #6f42c1;
+
+    &.active {
+      border-color: #6f42c1;
+      background: #f1ebf9;
+    }
+  }
+}
+
+// Single-form viewport. Only one child renders at a time (see the @switch
+// in app.html), and it is given the full width of the main container.
+.form-viewport {
+  width: 100%;
+
+  > * {
+    display: block;
+    width: 100%;
+  }
+}

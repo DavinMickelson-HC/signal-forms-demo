@@ -1,0 +1,111 @@
+<!-- Template-driven form using ngForm and ngModel directives -->
+<div class="form-container">
+  <h2>Template-Driven Form</h2>
+
+  <form #addressForm="ngForm" (ngSubmit)="onSubmit(addressForm.value)">
+    <!-- Street Address field -->
+    <div class="form-group">
+      <label for="street">Street Address:</label>
+      <input
+        id="street"
+        type="text"
+        name="street"
+        [(ngModel)]="address.street"
+        required
+        minlength="5"
+        #streetInput="ngModel"
+      />
+      <!-- Validation error messages -->
+      @if (streetInput.invalid && streetInput.touched) {
+        <div class="error-message">
+          @if (streetInput.errors?.['required']) {
+            Street address is required
+          } @else if (streetInput.errors?.['minlength']) {
+            Street address must be at least 5 characters
+          }
+        </div>
+      }
+    </div>
+
+    <!-- City field -->
+    <div class="form-group">
+      <label for="city">City:</label>
+      <input
+        id="city"
+        type="text"
+        name="city"
+        [(ngModel)]="address.city"
+        required
+        minlength="2"
+        #cityInput="ngModel"
+      />
+      @if (cityInput.invalid && cityInput.touched) {
+        <div class="error-message">
+          @if (cityInput.errors?.['required']) {
+            City is required
+          } @else if (cityInput.errors?.['minlength']) {
+            City must be at least 2 characters
+          }
+        </div>
+      }
+    </div>
+
+    <!-- State field -->
+    <div class="form-group">
+      <label for="state">State:</label>
+      <input
+        id="state"
+        type="text"
+        name="state"
+        [(ngModel)]="address.state"
+        required
+        pattern="^[A-Z]{2}$"
+        #stateInput="ngModel"
+      />
+      @if (stateInput.invalid && stateInput.touched) {
+        <div class="error-message">
+          @if (stateInput.errors?.['required']) {
+            State is required
+          } @else if (stateInput.errors?.['pattern']) {
+            State must be a 2-letter code (e.g., CA)
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Zip Code field -->
+    <div class="form-group">
+      <label for="zipCode">Zip Code:</label>
+      <input
+        id="zipCode"
+        type="text"
+        name="zipCode"
+        [(ngModel)]="address.zipCode"
+        required
+        pattern="^\d{5}(-\d{4})?$"
+        #zipInput="ngModel"
+      />
+      @if (zipInput.invalid && zipInput.touched) {
+        <div class="error-message">
+          @if (zipInput.errors?.['required']) {
+            Zip code is required
+          } @else if (zipInput.errors?.['pattern']) {
+            Zip code must be in format 12345 or 12345-6789
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Submit button - disabled when form is invalid -->
+    <button type="submit" [disabled]="addressForm.invalid">Submit Address</button>
+  </form>
+
+  <!-- Display submitted address data -->
+  @if (submittedData) {
+    <div class="success-message">
+      <h3>Address Submitted:</h3>
+      <p>{{ submittedData.street }}</p>
+      <p>{{ submittedData.city }}, {{ submittedData.state }} {{ submittedData.zipCode }}</p>
+    </div>
+  }
+</div>

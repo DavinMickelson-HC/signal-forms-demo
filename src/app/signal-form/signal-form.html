@@ -1,0 +1,99 @@
+<!--
+  Signal Forms template.
+
+  Notes on the API:
+  - `[formField]="addressForm.street"` binds the input directly to the
+    field in our FieldTree (no name string, no formGroup container).
+  - `addressForm.street()` returns the FieldState. We then read its
+    individual signals: .invalid(), .touched(), .errors(), .value().
+  - We loop the errors() array with @for, displaying each error.message.
+  - The form's submit event uses (submit) and we call our handler which
+    delegates to the Signal Forms `submit()` helper in the component.
+-->
+<div class="form-container">
+  <h2>Signal Form (Angular 22+)</h2>
+
+  <form (submit)="onSubmit($event)">
+    <!-- Street Address field -->
+    <div class="form-group">
+      <label for="street">Street Address:</label>
+      <input id="street" type="text" [formField]="addressForm.street" />
+      @if (addressForm.street().invalid() && addressForm.street().touched()) {
+        <div class="error-message">
+          @for (error of addressForm.street().errors(); track error.kind) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- City field -->
+    <div class="form-group">
+      <label for="city">City:</label>
+      <input id="city" type="text" [formField]="addressForm.city" />
+      @if (addressForm.city().invalid() && addressForm.city().touched()) {
+        <div class="error-message">
+          @for (error of addressForm.city().errors(); track error.kind) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- State field -->
+    <div class="form-group">
+      <label for="state">State:</label>
+      <input id="state" type="text" [formField]="addressForm.state" />
+      @if (addressForm.state().invalid() && addressForm.state().touched()) {
+        <div class="error-message">
+          @for (error of addressForm.state().errors(); track error.kind) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Zip Code field -->
+    <div class="form-group">
+      <label for="zipCode">Zip Code:</label>
+      <input id="zipCode" type="text" [formField]="addressForm.zipCode" />
+      @if (addressForm.zipCode().invalid() && addressForm.zipCode().touched()) {
+        <div class="error-message">
+          @for (error of addressForm.zipCode().errors(); track error.kind) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Submit: disabled is driven by the form's signal-based valid() state -->
+    <button type="submit" [disabled]="addressForm().invalid()">Submit Address</button>
+  </form>
+
+  <!-- Display submitted address (signal-driven) -->
+  @if (submittedData(); as data) {
+    <div class="success-message">
+      <h3>Address Submitted:</h3>
+      <p>{{ data.street }}</p>
+      <p>{{ data.city }}, {{ data.state }} {{ data.zipCode }}</p>
+
+      <p class="signal-info">
+        Submission Count: <strong>{{ submissionCount() }}</strong>
+      </p>
+    </div>
+  }
+
+  <!-- Live form state pulled from the FieldTree's state signals -->
+  <div class="form-state-info">
+    <h4>Form State (powered by signals):</h4>
+    <p>
+      Valid: <strong>{{ addressForm().valid() }}</strong>
+    </p>
+    <p>
+      Touched: <strong>{{ addressForm().touched() }}</strong>
+    </p>
+    <p>
+      Dirty: <strong>{{ addressForm().dirty() }}</strong>
+    </p>
+  </div>
+</div>

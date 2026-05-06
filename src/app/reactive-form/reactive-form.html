@@ -1,0 +1,79 @@
+<!-- Reactive form using FormGroup -->
+<div class="form-container">
+  <h2>Reactive Form</h2>
+
+  <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+    <!-- Street Address field -->
+    <div class="form-group">
+      <label for="street">Street Address:</label>
+      <input id="street" type="text" formControlName="street" />
+      <!-- Access validation errors through the form control -->
+      @if (street.invalid && street.touched) {
+        <div class="error-message">
+          @if (street.errors?.['required']) {
+            Street address is required
+          } @else if (street.errors?.['minlength']) {
+            Street address must be at least 5 characters
+          }
+        </div>
+      }
+    </div>
+
+    <!-- City field -->
+    <div class="form-group">
+      <label for="city">City:</label>
+      <input id="city" type="text" formControlName="city" />
+      @if (city.invalid && city.touched) {
+        <div class="error-message">
+          @if (city.errors?.['required']) {
+            City is required
+          } @else if (city.errors?.['minlength']) {
+            City must be at least 2 characters
+          }
+        </div>
+      }
+    </div>
+
+    <!-- State field -->
+    <div class="form-group">
+      <label for="state">State:</label>
+      <input id="state" type="text" formControlName="state" />
+      @if (state.invalid && state.touched) {
+        <div class="error-message">
+          @if (state.errors?.['required']) {
+            State is required
+          } @else if (state.errors?.['pattern']) {
+            State must be a 2-letter code (e.g., CA)
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Zip Code field -->
+    <div class="form-group">
+      <label for="zipCode">Zip Code:</label>
+      <input id="zipCode" type="text" formControlName="zipCode" />
+      @if (zipCode.invalid && zipCode.touched) {
+        <div class="error-message">
+          @if (zipCode.errors?.['required']) {
+            Zip code is required
+          } @else if (zipCode.errors?.['pattern']) {
+            Zip code must be in format 12345 or 12345-6789
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Submit button - disabled when form is invalid -->
+    <button type="submit" [disabled]="addressForm.invalid">Submit Address</button>
+  </form>
+
+  <!-- Display submitted address data -->
+  @if (submittedData) {
+    <div class="success-message">
+      <h3>Address Submitted:</h3>
+      <p>{{ submittedData.street }}</p>
+      <p>{{ submittedData.city }}, {{ submittedData.state }} {{ submittedData.zipCode }}</p>
+    </div>
+  }
+</div>
